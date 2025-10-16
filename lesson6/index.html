@@ -1,0 +1,57 @@
+<!-- these code made by Huynh Khoi Nguyen - GCS230231 - Web2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Vue Mastery (Huynh Khoi Nguyen)</title>
+    
+    <!-- Import Styles -->
+     <link rel="stylesheet" href="./assets/styles.css" />
+
+    <!-- Import Vue.js -->
+    <script src="https://unpkg.com/vue@3.0.0-beta.12/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class ="nav-bar"></div>
+        
+        <div class ="cart">Cart({{ cart }})</div>
+
+        <div class ="product-display">
+            <div class ="product-container">
+                <div class ="product-image">
+                    <img v-bind:src="image">
+                </div>
+                <div class ="product-info">
+                    <h1>{{product}}</h1>
+                    <p>{{description}}</p>
+                    <a v-bind:href="url">Rate us here!</a>
+                    <p v-if="inventory > 10">In Stock</p>
+                    <p v-else-if="inventory <=10 && inventory >0"> Almost sold out!</p>
+                    <p v-else> Out of Stock </p>
+                    <ul>
+                        <li v-for="detail in details">{{ detail }}</li>
+                    </ul>
+                    <p v-if="onSale">On Sale!</p>
+                    <p v-else="onSale">Sale Expired</p>
+                    <p v-for="size in sizes"> {{ size }} </p>
+                    <div v-for="variant in variants" :key="variant.id" @mouseover="updateImage(variant.image)">{{ variant.color }}</div>
+                    <button class="button" v-on:click="addToCart">Add to Cart</button>
+                    
+                    <!-- *** Code challenge for lesson6 -->
+                    <button class="button" v-on:click="removeCart">Remove</button>
+                    <!--  -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import App -->
+    <script src="./main.js"></script>
+
+    <!-- Mount App -->
+     <script> 
+        const mountedApp = app.mount('#app')
+     </script>
+</body>
+</html>
