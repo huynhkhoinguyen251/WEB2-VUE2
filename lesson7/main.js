@@ -6,7 +6,7 @@ const app = Vue.createApp({
             description: 'These are the best socks for you right now!',
             image: 'assets/images/socks_blue.jpg',
             url: 'https://www.facebook.com',
-            inStock: true,
+            inStock: false,
             inventory: 0,
             onSale: true,
 
